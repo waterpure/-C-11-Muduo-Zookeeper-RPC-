@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package sgs;
+
+// 定义选项，为了生成 C++ 类的名字更好看
+option cc_generic_services = true;
+
+// 1. 登录并启动游戏的请求
+message LoginRequest {
+    string username = 1;
+    string password = 2;
+}
+
+message StartResponse {
+    bool success = 1;
+    string msg = 2;
+}
+
+// 2. 客户端拉取日志的请求
+message PullLogsRequest {
+    string username = 1; // 告诉服务器我是谁，拉取我的游戏日志
+}
+
+message PullLogsResponse {
+    repeated string logs = 1; // 这是一个数组，存放这半秒内的新日志
+    bool is_finished = 2;     // 标记游戏是否彻底结束
+}
+
+// 定义 RPC 服务
+service SgsService {
+    rpc LoginAndStart(LoginRequest) returns (StartResponse);
+    rpc PullLogs(PullLogsRequest) returns (PullLogsResponse);
+}
