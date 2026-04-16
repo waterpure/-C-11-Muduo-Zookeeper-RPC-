@@ -1,9 +1,17 @@
-# AgentScope-Poker
+
 **基于 C++11 & Muduo & Zookeeper 的高性能分布式 RPC 框架**
 
 这是一个参考工业级标准设计的分布式异步 RPC 通信框架。它解决了分布式系统中服务发现、负载均衡、高效序列化以及网络 I/O
 解耦等核心难题。通过整合 Protobuf 序列化协议与 ZooKeeper 服务治理中心，实现了高性能的服务端点间远程调用。
+
 ---
+
+
+## 🎥 核心场景演示：RiverRPC传输Multi-Agent 德州扑克博弈推演数据
+
+https://github.com/user-attachments/assets/9399244d-4a72-4183-b373-8984d3b31641
+
+
 
 ## 🌟 核心特性与架构亮点
 
